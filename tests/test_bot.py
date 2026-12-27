@@ -1,9 +1,13 @@
 import asyncio
+import contextlib
+import io
 import pathlib
 import sys
 import tempfile
 import types
 import unittest
+
+import discord
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 import fivem_webhook_manager as manager
@@ -112,6 +116,23 @@ class CommandTests(unittest.TestCase):
         self.assertEqual({command["name"] for command in commands}, {"scan-webhooks", "webhook-status"})
         for command in commands:
             self.assertEqual(int(command["default_member_permissions"]), 8)
+
+    def test_an_error_is_reported_to_the_user(self):
+        sent = []
+
+        async def send(message, ephemeral):
+            sent.append(message)
+
+        async def fail():
+            bot = manager.WebhookBot({"guild_id": 1, "category_id": 2, "path": ".", "token": "x"})
+            manager.add_commands(bot)
+            response = types.SimpleNamespace(is_done=lambda: False, send_message=send)
+            interaction = types.SimpleNamespace(response=response, followup=None)
+            await bot.tree.on_error(interaction, discord.app_commands.AppCommandError("disk full"))
+
+        with contextlib.redirect_stderr(io.StringIO()):
+            asyncio.run(fail())
+        self.assertEqual(sent, ["Something went wrong: disk full"])
 
 
 if __name__ == "__main__":
