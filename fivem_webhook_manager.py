@@ -207,7 +207,7 @@ def add_commands(bot):
         if isinstance(error, app_commands.MissingPermissions):
             message = "Only administrators can use this."
         else:
-            traceback.print_exception(error)
+            traceback.print_exception(type(error), error, error.__traceback__)
             message = f"Something went wrong: {error}"[:2000]
         send = interaction.followup.send if interaction.response.is_done() else interaction.response.send_message
         await send(message, ephemeral=True)
