@@ -21,7 +21,7 @@ Files are changed byte by byte: only the URL is different afterwards. Run it aga
 
 ## Set it up
 
-The bot has to run on the machine with your FiveM server, because it works on the files directly. You need [Python 3.9 or newer](https://www.python.org/downloads/).
+The bot runs on Windows and Linux. It has to be on the machine with your FiveM server, because it works on the files directly. You need [Python 3.9 or newer](https://www.python.org/downloads/).
 
 **1. Get the code**
 
@@ -29,6 +29,13 @@ The bot has to run on the machine with your FiveM server, because it works on th
 git clone https://github.com/Korivash/FiveM-Webhook-Scanner-Discord-Bot.git
 cd FiveM-Webhook-Scanner-Discord-Bot
 pip install -r requirements.txt
+```
+
+On Linux, `pip` may refuse to install into the system. Then use a folder of its own, and `.venv/bin/python` instead of `python` in step 5. Debian and Ubuntu need the package `python3-venv` for it:
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
 ```
 
 **2. Make the bot**
@@ -45,7 +52,7 @@ pip install -r requirements.txt
 | `DISCORD_BOT_TOKEN` | The token from step 2 |
 | `DISCORD_GUILD_ID` | Your Discord server. Right-click its icon > *Copy Server ID* |
 | `QB_LOGS_CATEGORY_ID` | The category from step 3. Right-click it > *Copy Channel ID* |
-| `FIVEM_RESOURCES_PATH` | Your resources folder, for example `C:/FXServer/server-data/resources` |
+| `FIVEM_RESOURCES_PATH` | Your resources folder, for example `C:/FXServer/server-data/resources` or `/home/fivem/server-data/resources` |
 
 No *Copy ID* in the menu? Turn on **User Settings > Advanced > Developer Mode**.
 
