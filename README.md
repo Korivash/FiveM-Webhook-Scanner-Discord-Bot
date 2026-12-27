@@ -1,225 +1,103 @@
-# FiveM Webhook Manager
+<p align="center"><img src="docs/header.svg" width="100%" alt="Left: four resources with tangled cables that all end in one Discord channel. Right: the same four resources, each with a straight cable to its own channel."></p>
 
-A Discord bot that automatically manages Discord webhooks for FiveM QB-Core servers. Scans your QB-Core resources, creates organized log channels, generates new webhooks, and updates all configuration files automatically.
+# FiveM Webhook Scanner
 
-## Features
+You bought a server pack. Its log webhooks point to a Discord you have never seen, or all to one channel where a sold fish sandwich scrolls past right next to a banned cheater.
 
-- 🔍 **Automatic Resource Scanning** - Finds all Discord webhooks across your QB-Core resources
-- 🔨 **Channel Creation** - Creates dedicated log channels for each resource in a Discord category
-- 🔗 **Webhook Generation** - Generates new webhooks and maps them to old ones
-- 📝 **File Updates** - Automatically updates all configuration files with new webhook URLs
-- 💾 **Backup System** - Creates backups before modifying any files
-- 📊 **Detailed Reports** - Generates mapping files and guides for reference
+This Discord bot sorts that out. It reads your FiveM resources, finds every Discord webhook in them, gives **each resource its own channel** and writes the new webhook URLs back into your files.
 
-## Requirements
+Made for QBCore servers. It only looks for webhook URLs, so other frameworks work just as well.
 
-- Python 3.8+
-- Discord Bot with appropriate permissions
-- FiveM server with QB-Core framework
+## What happens when you run it
 
-## Installation
+1. It reads the scripts and config files in your `resources` folder and lists the webhooks it finds, per resource. `[qb]/[jobs]/qb-police` counts as `qb-police`.
+2. For each resource it makes a channel such as `#qb-police-logs` in the category you chose, or uses the one that is there.
+3. It creates a new webhook for each old one.
+4. It saves a list of old and new URLs, copies the original files to a backup folder, and replaces the URLs.
 
-### Windows
+Files are changed byte by byte: only the URL is different afterwards. Run it again later and it only touches what is new.
 
-1. Clone or download this repository
-2. Run the setup script:
-```bash
-setup.bat
-```
+**Try it without risk first:** `/scan-webhooks preview:True` shows what it finds and changes nothing.
 
-### Linux/Mac
+## Set it up
 
-1. Clone or download this repository
-2. Run the setup script:
-```bash
-chmod +x setup.sh
-./setup.sh
-```
+The bot has to run on the machine with your FiveM server, because it works on the files directly. You need [Python 3.9 or newer](https://www.python.org/downloads/).
 
-### Manual Installation
+**1. Get the code**
 
 ```bash
+git clone https://github.com/Korivash/FiveM-Webhook-Scanner-Discord-Bot.git
+cd FiveM-Webhook-Scanner-Discord-Bot
 pip install -r requirements.txt
 ```
 
-## Configuration
+**2. Make the bot**
 
-### 1. Create Discord Bot
+- Open the [Discord Developer Portal](https://discord.com/developers/applications), create an application, and copy the token on the **Bot** page. No privileged intents are needed.
+- On **OAuth2 > URL Generator**, tick `bot` and `applications.commands`, then the permissions **View Channels**, **Send Messages**, **Manage Channels** and **Manage Webhooks**. Open the link and add the bot to your server.
 
-1. Go to [Discord Developer Portal](https://discord.com/developers/applications)
-2. Create a new application
-3. Go to the "Bot" tab and create a bot
-4. Enable these permissions:
-   - Manage Channels
-   - Manage Webhooks
-   - Send Messages
-5. Copy the bot token
+**3. Make a category** for the log channels, such as "Server logs". Make it private: everybody who can see it can read your logs.
 
-### 2. Set Up Discord Server
+**4. Copy `.env.example` to `.env`** and fill it in:
 
-1. Create a category called "QB-Core Logs" (or any name)
-2. Right-click the category → Copy ID (Enable Developer Mode in Discord settings if needed)
-3. Copy your server/guild ID
+| Setting | What it is |
+|---|---|
+| `DISCORD_BOT_TOKEN` | The token from step 2 |
+| `DISCORD_GUILD_ID` | Your Discord server. Right-click its icon > *Copy Server ID* |
+| `QB_LOGS_CATEGORY_ID` | The category from step 3. Right-click it > *Copy Channel ID* |
+| `FIVEM_RESOURCES_PATH` | Your resources folder, for example `C:/FXServer/server-data/resources` |
 
-### 3. Configure Environment
+No *Copy ID* in the menu? Turn on **User Settings > Advanced > Developer Mode**.
 
-Create a `.env` file or set these environment variables:
-
-```env
-DISCORD_BOT_TOKEN=your_bot_token_here
-DISCORD_GUILD_ID=your_guild_id_here
-QB_LOGS_CATEGORY_ID=your_category_id_here
-FIVEM_RESOURCES_PATH=C:/path/to/fivem/resources
-```
-
-## Usage
-
-### Starting the Bot
-
-Run the main script:
+**5. Start it**
 
 ```bash
 python fivem_webhook_manager.py
 ```
 
-The bot will start and display its status in the console.
+## Commands
 
-### Using Discord Commands
+Only administrators can see and use them.
 
-Once the bot is online, use these slash commands in Discord:
+| Command | |
+|---|---|
+| `/scan-webhooks preview:True` | Show what would be changed |
+| `/scan-webhooks` | Do it |
+| `/webhook-status` | Check the category, the folder and the bot's permissions |
 
-#### `/scan-webhooks`
-Scans all QB-Core resources and performs the complete webhook setup:
-1. Scans files for existing webhooks
-2. Creates log channels for each resource
-3. Generates new webhooks
-4. Updates all configuration files
-5. Creates backups and reports
+Restart your FiveM server afterwards, so the resources load the new URLs.
 
-#### `/webhook-status`
-Shows the current bot status and configuration
+## Where things end up
 
-## How It Works
+| Folder | |
+|---|---|
+| `webhook_backups/<date>/` | The original files, in the same folders as on your server |
+| `webhook_output/` | A JSON file per run with every old and new URL, and the files they are in |
 
-### Scanning Process
+**To undo a run,** copy the contents of its backup folder over your `resources` folder.
 
-The bot scans these file types:
-- `.lua`, `.js`, `.ts` - Code files
-- `.json`, `.cfg` - Configuration files
-- `.txt`, `.md`, `.env` - Documentation and config
-- `.xml`, `.yml`, `.yaml`, `.ini` - Various config formats
+Both folders contain working webhook URLs. Anybody who has one can post in your channel, so do not share them. Git ignores both.
 
-It skips common folders like `node_modules`, `.git`, and `cache`.
+## When it does not work
 
-### Channel Organization
+| Problem | What to do |
+|---|---|
+| The commands do not show up | Check `DISCORD_GUILD_ID`, and that you invited the bot with `applications.commands`. Then restart Discord |
+| `not a category on this server, or I cannot see it` | You copied the ID of a channel instead of the category, or the category is private and the bot was not added to it |
+| It finds nothing | A placeholder like `your-webhook-here` is not a webhook, so it is left alone. Encrypted (escrowed) scripts cannot be read either |
+| `Skipped ... 50 channels` | A Discord category holds 50 channels. Delete log channels you never read, then run the scan again |
+| `Skipped ... 15 webhooks` | A Discord channel holds 15 webhooks. Change that resource by hand |
 
-For each QB-Core resource with webhooks, the bot creates:
-- A dedicated text channel named `resource-name-logs`
-- One or more webhooks within that channel
-- Proper categorization under your QB-Core Logs category
+## Changing the code
 
-### File Updates
+`resources.py` reads and changes files and knows nothing about Discord. `fivem_webhook_manager.py` is the bot. The tests use a pretend server folder and a pretend Discord:
 
-The bot automatically:
-- Backs up original files to `webhook_backups/timestamp/`
-- Replaces old webhook URLs with new ones
-- Preserves file formatting and structure
-- Tracks all changes in mapping files
-
-### Output Files
-
-After completion, check these directories:
-
-**`webhook_output/`**
-- `webhook_mappings.json` - JSON mapping of old to new webhooks
-- `webhook_guide.txt` - Human-readable reference guide
-
-**`webhook_backups/timestamp/`**
-- Copies of all modified files before changes
-
-## File Structure
-
-```
-fivem_webhook_manager/
-├── fivem_webhook_manager.py    # Main bot script
-├── qb_webhook_bot.py            # Alternative bot version
-├── requirements.txt             # Python dependencies
-├── setup.bat                    # Windows setup script
-├── setup.sh                     # Linux/Mac setup script
-├── .env                         # Configuration (create this)
-├── webhook_output/              # Generated reports
-└── webhook_backups/             # File backups
+```bash
+python -m unittest discover -s tests
 ```
 
-## Troubleshooting
-
-### Bot won't start
-- Verify all environment variables are set correctly
-- Check that the bot token is valid
-- Ensure Python 3.8+ is installed
-
-### Missing permissions
-- Make sure the bot has "Manage Channels" and "Manage Webhooks" permissions
-- Verify the bot can access the target category
-
-### Channels not created
-- Confirm the `QB_LOGS_CATEGORY_ID` is correct
-- Check that the bot has joined your server
-- Verify the category exists and is accessible
-
-### Files not updated
-- Ensure the `FIVEM_RESOURCES_PATH` points to the correct directory
-- Check file permissions (bot needs read/write access)
-- Look for error messages in the console
-
-## Configuration Options
-
-### Rate Limiting
-
-Adjust these values in the `Config` class if needed:
-
-```python
-rate_limit_delay: float = 1.5          # General API delay
-channel_creation_delay: float = 1.5     # Delay between channel creation
-webhook_creation_delay: float = 1.0     # Delay between webhook creation
-```
-
-### File Scanning
-
-Customize scanned file types and excluded folders:
-
-```python
-file_extensions = ['.lua', '.js', '.ts', ...]
-skip_folders = ['node_modules', '.git', ...]
-```
-
-## Safety Features
-
-- **Automatic Backups** - All modified files are backed up before changes
-- **Validation** - Configuration is validated before operations begin
-- **Error Handling** - Graceful error handling with detailed logging
-- **Non-Destructive** - Never deletes channels or webhooks, only creates new ones
-
-## Best Practices
-
-1. **Test First** - Run on a test server before production
-2. **Backup Manually** - Keep your own backup of important files
-3. **Review Changes** - Check the generated mappings before restarting your server
-4. **Monitor Logs** - Watch the console for any warnings or errors
-5. **Restart Server** - After updates complete, restart your FiveM server to apply changes
-
-## Support
-
-For issues or questions:
-1. Check the console output for error messages
-2. Review the generated webhook guide in `webhook_output/`
-3. Verify all environment variables are correct
-4. Check file permissions and paths
+Pull requests are welcome.
 
 ## License
 
-This project is provided as-is for use with FiveM QB-Core servers.
-
-## Credits
-
-Created for automating Discord webhook management in QB-Core FiveM servers.
+[MIT](LICENSE)

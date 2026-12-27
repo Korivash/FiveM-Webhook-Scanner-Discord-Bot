@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-label="Left: four resources with tangled cables that all end in one Discord channel. Right: the same four resources, each with a straight cable to its own channel.">
+<rect width="960" height="300" rx="14" fill="#23272e"/><path d="M480 30v240" stroke="#444c58" stroke-width="2" stroke-dasharray="3 9"/>
+<g font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700"><text x="36" y="40" fill="#8d96a5">before</text><text x="514" y="40" fill="#8d96a5">after /scan-webhooks</text></g>
+<g font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="14">
+<path d="M154 78C260 60 190 260 270 210S230 70 330 150" fill="none" stroke="#ff9f6b" stroke-width="4" stroke-linecap="round"/>
+<rect x="36" y="60" width="118" height="36" rx="6" fill="#313844"/><text x="48" y="83" fill="#dfe5ee">qb-police</text>
+<path d="M632 78H742" stroke="#ff9f6b" stroke-width="4"/><circle r="5" cy="78" cx="640" fill="#ff9f6b"><animate attributeName="cx" values="636;738" dur="1.6s" repeatCount="indefinite"/></circle>
+<rect x="514" y="60" width="118" height="36" rx="6" fill="#313844"/><text x="526" y="83" fill="#dfe5ee">qb-police</text>
+<rect x="742" y="60" width="184" height="36" rx="6" fill="#383a40"/><text x="756" y="83" fill="#dfe5ee"><tspan fill="#949ba4"># </tspan>qb-police-logs</text>
+<path d="M154 128C300 130 200 40 250 90S290 260 330 152" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+<rect x="36" y="110" width="118" height="36" rx="6" fill="#313844"/><text x="48" y="133" fill="#dfe5ee">qb-banking</text>
+<path d="M632 128H742" stroke="#ffd166" stroke-width="4"/><circle r="5" cy="128" cx="640" fill="#ffd166"><animate attributeName="cx" values="636;738" dur="1.6025s" repeatCount="indefinite"/></circle>
+<rect x="514" y="110" width="118" height="36" rx="6" fill="#313844"/><text x="526" y="133" fill="#dfe5ee">qb-banking</text>
+<rect x="742" y="110" width="184" height="36" rx="6" fill="#383a40"/><text x="756" y="133" fill="#dfe5ee"><tspan fill="#949ba4"># </tspan>qb-banking-logs</text>
+<path d="M154 178C240 190 260 40 210 130S280 180 330 154" fill="none" stroke="#7bdff2" stroke-width="4" stroke-linecap="round"/>
+<rect x="36" y="160" width="118" height="36" rx="6" fill="#313844"/><text x="48" y="183" fill="#dfe5ee">qb-shops</text>
+<path d="M632 178H742" stroke="#7bdff2" stroke-width="4"/><circle r="5" cy="178" cx="640" fill="#7bdff2"><animate attributeName="cx" values="636;738" dur="1.605s" repeatCount="indefinite"/></circle>
+<rect x="514" y="160" width="118" height="36" rx="6" fill="#313844"/><text x="526" y="183" fill="#dfe5ee">qb-shops</text>
+<rect x="742" y="160" width="184" height="36" rx="6" fill="#383a40"/><text x="756" y="183" fill="#dfe5ee"><tspan fill="#949ba4"># </tspan>qb-shops-logs</text>
+<path d="M154 228C230 230 290 90 230 170S300 90 330 156" fill="none" stroke="#b8a1ff" stroke-width="4" stroke-linecap="round"/>
+<rect x="36" y="210" width="118" height="36" rx="6" fill="#313844"/><text x="48" y="233" fill="#dfe5ee">qb-garages</text>
+<path d="M632 228H742" stroke="#b8a1ff" stroke-width="4"/><circle r="5" cy="228" cx="640" fill="#b8a1ff"><animate attributeName="cx" values="636;738" dur="1.6075000000000002s" repeatCount="indefinite"/></circle>
+<rect x="514" y="210" width="118" height="36" rx="6" fill="#313844"/><text x="526" y="233" fill="#dfe5ee">qb-garages</text>
+<rect x="742" y="210" width="184" height="36" rx="6" fill="#383a40"/><text x="756" y="233" fill="#dfe5ee"><tspan fill="#949ba4"># </tspan>qb-garages-logs</text>
+<rect x="330" y="132" width="112" height="44" rx="6" fill="#383a40"/><text x="344" y="159" fill="#dfe5ee"><tspan fill="#949ba4"># </tspan>all-logs</text><circle cx="438" cy="134" r="12" fill="#f23f43"/><text x="438" y="138.500" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">99</text></g></svg>
